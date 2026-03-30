@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Resume Analysis Result</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</head>
+<body>
+
+<header>
+    <h1><i class="fas fa-robot"></i> AI Resume Analyzer</h1>
+</header>
+
+<div class="container">
+
+    <h2>✅ Your Skills</h2>
+    <div class="badge-container">
+        {% for skill in skills %}
+            <span class="badge">{{ skill }}</span>
+        {% endfor %}
+    </div>
+
+    <h2>❌ Missing Skills</h2>
+    <div class="badge-container missing">
+        {% for skill in missing %}
+            <span class="badge">{{ skill }}</span>
+        {% endfor %}
+    </div>
+
+    <h2>📊 Resume Score</h2>
+    <div class="progress-bar">
+        <div class="progress" style="width: {{ score }}%;">{{ score }}%</div>
+    </div>
+
+    <h2>💼 Matching Job Roles</h2>
+    <ul class="roles-list">
+        {% if roles %}
+            {% for role in roles %}
+                <li>{{ role }}</li>
+            {% endfor %}
+        {% else %}
+            <li>None matched</li>
+        {% endif %}
+    </ul>
+
+    <h2>💡 Suggestions</h2>
+    <ul class="suggestions">
+        {% for s in suggestions %}
+            <li>{{ s }}</li>
+        {% endfor %}
+    </ul>
+
+    <div style="text-align:center; margin-top:20px;">
+        <a href="/"><button><i class="fas fa-home"></i> Back Home</button></a>
+
+    </div>
+
+</div>
+
+</body>
+</html>
